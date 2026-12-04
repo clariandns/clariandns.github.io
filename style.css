@@ -1,0 +1,153 @@
+/* Portfolio de Clarian Denis, direction « Atlas » de PlantAcademia (DESIGN.md du projet) : mêmes jetons que le site vitrine.
+   Acier nuit pour l'en-tête, l'ouverture, le contact et le pied ; gris armoire et tôle blanche pour l'étude de cas.
+   Polices du jeu (SIL OFL 1.1) servies avec la page : aucun appel extérieur, aucun script. */
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/barlow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/barlow-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Big Shoulders Display"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/big-shoulders-display-latin-800-normal.woff2") format("woff2"); }
+
+:root {
+  --papier: #eef0ed; --papier-2: #e2e6e2; --carte: #ffffff;
+  --encre: #1a2b3c; --encre-2: #4a5560; --filet: #c9d0cb;
+  --vert: #00754a; --vert-fonce: #00553a; --bleu: #005387; --ambre: #f9a800;
+  --nuit: #121b24; --nuit-2: #1a2632; --nuit-filet: #2e3e4d; --nuit-texte: #e8ecef; --nuit-texte-2: #9fb0bf;
+  --r-ctrl: 4px; --r-panneau: 8px;
+  --ombre-douce: 0 1px 2px rgba(18, 27, 36, 0.06), 0 8px 24px rgba(18, 27, 36, 0.07);
+  --ombre-nuit: 0 1px 2px rgba(0, 0, 0, 0.35), 0 18px 40px -20px rgba(0, 0, 0, 0.8);
+  --focus: var(--bleu);
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  --wrap: 1120px; --gouttiere: var(--s4);
+  color-scheme: light;
+}
+@media (min-width: 768px) { :root { --gouttiere: var(--s6); } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--s4); }
+body { margin: 0; background: var(--papier); color: var(--encre); font: 400 1.0625rem/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2 { font-family: var(--font-display); font-weight: 800; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(3rem, 4vw + 1.75rem, 5.25rem); line-height: 0.95; }
+h2 { font-size: clamp(2rem, 1.6vw + 1.4rem, 3rem); line-height: 1.05; }
+h3 { font: 600 1.25rem/1.3 var(--font-body); letter-spacing: -0.012em; margin: 0; }
+p { margin: 0; max-width: 66ch; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+figure { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gouttiere); }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.i { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.skip { position: absolute; left: var(--s4); top: -100px; z-index: 10; background: var(--ambre); color: var(--encre); padding: var(--s3) var(--s4); border-radius: var(--r-ctrl); font-weight: 600; }
+.skip:focus { top: var(--s2); }
+.nuit { background: var(--nuit); color: var(--nuit-texte); --focus: var(--ambre); }
+
+/* En-tête : nom et langue sur une ligne, les quatre ancres dessous sur téléphone, à droite sur PC */
+.top { border-bottom: 1px solid var(--nuit-filet); }
+.top-in { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand lang" "nav nav"; align-items: center; gap: 0 var(--s4); padding-top: var(--s2); padding-bottom: var(--s1); }
+.brand { grid-area: brand; display: inline-flex; align-items: center; min-height: 44px; justify-self: start; font: 600 1.125rem/1 var(--font-body); letter-spacing: -0.012em; text-decoration: none; }
+.top nav { grid-area: nav; }
+.nav { display: flex; flex-wrap: wrap; margin-left: calc(-1 * var(--s3)); }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3); text-decoration: none; font-weight: 600; box-shadow: inset 0 -3px transparent; }
+.nav a:hover { box-shadow: inset 0 -3px var(--nuit-texte-2); }
+.lang { grid-area: lang; display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--nuit-filet); border-radius: var(--r-ctrl); font-weight: 600; text-decoration: none; }
+.lang:hover { border-color: var(--nuit-texte-2); }
+@media (min-width: 768px) {
+  .top-in { grid-template-columns: auto 1fr auto; grid-template-areas: "brand nav lang"; padding-bottom: var(--s2); }
+  .top nav { justify-self: end; }
+}
+
+/* Boutons : aplat vert sous texte blanc, ou filet sur l'acier nuit */
+.actions { display: flex; flex-wrap: wrap; gap: var(--s3); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 48px; padding: 0 var(--s5); border: 1px solid transparent; border-radius: var(--r-ctrl); font: 600 1.0625rem/1.2 var(--font-body); text-decoration: none; transition: background-color 150ms ease-out, border-color 150ms ease-out; }
+.btn-vert { background: var(--vert); color: #fff; }
+.btn-vert:hover { background: var(--vert-fonce); }
+.btn-nuit { background: var(--nuit-2); border-color: var(--nuit-filet); color: var(--nuit-texte); }
+.btn-nuit:hover { border-color: var(--nuit-texte-2); }
+
+/* Ouverture : le nom, une phrase, l'usine ; texte puis image sur téléphone, côte à côte sur PC */
+.hero-in { display: grid; gap: var(--s6); padding-top: var(--s7); padding-bottom: var(--s7); }
+.role { margin-top: var(--s4); font: 600 1.25rem/1.35 var(--font-body); }
+.lead { margin-top: var(--s3); color: var(--nuit-texte-2); font-size: 1.1875rem; line-height: 1.5; max-width: 34em; }
+.hero .actions { margin-top: var(--s5); }
+.hero-image img { border: 1px solid var(--nuit-filet); border-radius: var(--r-panneau); box-shadow: var(--ombre-nuit); background: var(--nuit-2); }
+@media (min-width: 960px) {
+  .hero-in { grid-template-columns: 5fr 6fr; align-items: center; gap: var(--s7); padding-top: var(--s8); padding-bottom: var(--s8); }
+}
+
+/* Étude de cas */
+.cas, .profil, .parcours { padding: var(--s8) 0; }
+.cas h2 + .intro, .profil h2 + .intro { margin-top: var(--s3); color: var(--encre-2); font-size: 1.1875rem; line-height: 1.5; }
+.reperes { display: grid; grid-template-columns: 1fr; margin: var(--s5) 0 0; border-top: 1px solid var(--filet); }
+.reperes div { padding: var(--s3) 0; border-bottom: 1px solid var(--filet); }
+.reperes dt { color: var(--encre-2); font-size: 0.9375rem; }
+.reperes dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (min-width: 640px) { .reperes { grid-template-columns: 1fr 1fr; column-gap: var(--s5); } }
+@media (min-width: 1024px) { .reperes { grid-template-columns: repeat(4, 1fr); } }
+
+.recit { display: grid; gap: var(--s6); margin-top: var(--s7); }
+.recit-texte h3:not(:first-child) { margin-top: var(--s5); }
+.recit-texte p { margin-top: var(--s2); }
+.film > img { border: 1px solid var(--filet); border-radius: var(--r-panneau); background: var(--carte); box-shadow: var(--ombre-douce); }
+/* bouton du film, remis quand le film a son adresse propre au portfolio (publier.md, partie 7) */
+.film-lien { display: block; overflow: hidden; border: 1px solid var(--filet); border-radius: var(--r-panneau); background: var(--carte); box-shadow: var(--ombre-douce); text-decoration: none; }
+.film-lien img { border-bottom: 1px solid var(--filet); }
+.film-action { display: flex; align-items: center; gap: var(--s2); min-height: 52px; padding: 0 var(--s4); font-weight: 600; }
+.film-action .i { color: var(--vert); }
+.film-lien:hover .film-action { text-decoration: underline; text-decoration-thickness: 2px; }
+.film figcaption { margin-top: var(--s3); color: var(--encre-2); font-size: 0.9375rem; }
+@media (min-width: 960px) { .recit { grid-template-columns: 7fr 5fr; gap: var(--s7); align-items: start; } }
+
+.sous-titre { margin-top: var(--s7); }
+.faits { display: grid; gap: 0 var(--s5); margin-top: var(--s3); border-top: 1px solid var(--filet); }
+.faits li { display: flex; gap: var(--s3); align-items: baseline; padding: var(--s3) 0; border-bottom: 1px solid var(--filet); font-variant-numeric: tabular-nums; }
+.faits .i { color: var(--vert); transform: translateY(0.2em); }
+@media (min-width: 768px) { .faits { grid-template-columns: 1fr 1fr; } }
+
+.galerie { display: grid; gap: var(--s5); margin-top: var(--s4); }
+.galerie img { border: 1px solid var(--filet); border-radius: var(--r-panneau); background: var(--carte); box-shadow: var(--ombre-douce); }
+.galerie figcaption { margin-top: var(--s2); color: var(--encre-2); font-size: 0.9375rem; }
+@media (min-width: 960px) {
+  .galerie { grid-template-columns: 3fr 2fr; }
+  .g-situation { grid-row: span 2; }
+  .g-large { grid-column: 1 / -1; }
+}
+
+.certif { display: flex; gap: var(--s3); align-items: flex-start; max-width: none; margin-top: var(--s6); padding: var(--s4); border: 1px solid var(--filet); border-left: 4px solid var(--vert); border-radius: var(--r-panneau); background: var(--carte); }
+.certif .i { color: var(--vert); margin-top: 0.15em; }
+.certif span { max-width: 66ch; }
+
+/* Double profil : deux panneaux de tôle blanche, trait de marquage vert puis bleu */
+.profil { background: var(--papier-2); }
+.metiers { display: grid; gap: var(--s5); margin-top: var(--s6); }
+.metier { padding: var(--s5); border: 1px solid var(--filet); border-top: 4px solid var(--vert); border-radius: var(--r-panneau); background: var(--carte); box-shadow: var(--ombre-douce); }
+.metier-logiciel { border-top-color: var(--bleu); }
+.metier > p { margin-top: var(--s2); }
+.metier ul { margin-top: var(--s4); border-top: 1px solid var(--filet); }
+.metier li { padding: var(--s2) 0; border-bottom: 1px solid var(--filet); }
+.metier li:last-child { border-bottom: 0; }
+@media (min-width: 768px) { .metiers { grid-template-columns: 1fr 1fr; } }
+
+/* Parcours : une frise verticale, le repère à gauche */
+.frise { margin-top: var(--s5); border-left: 2px solid var(--filet); }
+.frise li { position: relative; display: grid; gap: var(--s1); padding: 0 0 var(--s5) var(--s5); }
+.frise li::before { content: ""; position: absolute; left: -7px; top: 0.45em; width: 12px; height: 12px; border: 2px solid var(--vert); border-radius: 50%; background: var(--papier); }
+.frise li:last-child { padding-bottom: 0; }
+.quand { font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (min-width: 768px) { .frise li { grid-template-columns: 10rem 1fr; gap: var(--s5); } }
+
+/* Contact et pied, sur l'acier nuit */
+.contact { padding: var(--s8) 0; }
+.contact p { margin-top: var(--s3); color: var(--nuit-texte-2); font-size: 1.1875rem; line-height: 1.5; }
+.contact .actions { margin-top: var(--s5); }
+.pied { border-top: 1px solid var(--nuit-filet); }
+.pied-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s2) var(--s5); padding-top: var(--s4); padding-bottom: var(--s4); color: var(--nuit-texte-2); font-size: 0.9375rem; }
+.pied-in a { display: inline-flex; align-items: center; min-height: 44px; color: var(--nuit-texte); }
+
+/* Mentions légales (Démarches et juridique, 04/12/2026), sous le pied */
+.mentions { padding-top: var(--s2); padding-bottom: var(--s6); color: var(--nuit-texte-2); font-size: 0.875rem; line-height: 1.55; }
+.mentions h2 { font: 600 0.9375rem/1.4 var(--font-body); color: var(--nuit-texte); }
+.mentions p { margin-top: var(--s1); max-width: 92ch; }
+
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
