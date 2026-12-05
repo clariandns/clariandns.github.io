@@ -127,6 +127,7 @@ a:hover { text-decoration-thickness: 2px; }
 .metier ul { margin-top: var(--s4); border-top: 1px solid var(--filet); }
 .metier li { padding: var(--s2) 0; border-bottom: 1px solid var(--filet); }
 .metier li:last-child { border-bottom: 0; }
+.metier li > a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (min-width: 768px) { .metiers { grid-template-columns: 1fr 1fr; } }
 
 /* Parcours : une frise verticale, le repère à gauche */

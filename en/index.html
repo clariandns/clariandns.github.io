@@ -120,6 +120,42 @@
     </div>
   </section>
 
+  <section class="cas" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <h2 id="projects-title">Other projects</h2>
+      <p class="intro">Three tools for the plant, published on GitHub with their code and tests. The code and documentation are in French.</p>
+      <div class="metiers">
+        <article class="metier" aria-labelledby="project-oee">
+          <h3 id="project-oee">OEE of a packaging line</h3>
+          <p>OEE is calculated only after every data row has been checked against a data dictionary. Doubtful rows are quarantined and shown, not silently fixed.</p>
+          <ul>
+            <li>Over 30 simulated days: 29 of 725 rows quarantined (96.0% compliance), OEE of 72.0% against a 75% target.</li>
+            <li>Python, pandas, Streamlit.</li>
+            <li><a href="https://github.com/clariandns/trs-conditionnement">View the trs-conditionnement repository</a></li>
+          </ul>
+        </article>
+        <article class="metier" aria-labelledby="project-capa">
+          <h3 id="project-capa">Nonconformities and corrective actions</h3>
+          <p>An app that follows each nonconformity through to closure without skipping a step: report, 5 whys analysis, corrective actions, closure.</p>
+          <ul>
+            <li>Separate roles: an operator reports, quality closes. The database refuses any change to the audit log.</li>
+            <li>Python, SQLite, Streamlit.</li>
+            <li><a href="https://github.com/clariandns/capa-non-conformites">View the capa-non-conformites repository</a></li>
+          </ul>
+        </article>
+        <article class="metier metier-logiciel" aria-labelledby="project-nis2">
+          <h3 id="project-nis2">NIS2 self-assessment for an industrial site</h3>
+          <p>The ten families of NIS2 measures turned into thirty questions for a plant: a maturity score per family and an action plan ranked by priority.</p>
+          <ul>
+            <li>Shop-floor questions: PLC program backups, remote maintenance, separating industrial and office networks. A preparation tool, not a substitute for an audit.</li>
+            <li>Python, Streamlit.</li>
+            <li><a href="https://github.com/clariandns/nis2-autoevaluation">View the nis2-autoevaluation repository</a></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="profil" id="profile" aria-labelledby="profile-title">
     <div class="wrap">
       <h2 id="profile-title">Industrial engineering and software</h2>
